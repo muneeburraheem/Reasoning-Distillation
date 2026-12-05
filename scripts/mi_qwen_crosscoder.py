@@ -403,6 +403,19 @@ def analyze():
         L.append(f"\n## Composition: step-type enrichment of pooled-SAE latents ({nr:,} reflection / {no:,} other tokens, all models)")
         L.append(f"  latents with >= 200 firings on reflection tokens: {int(sup.sum())}; of these enriched x2: "
                  f"{int(((enr > 2) & sup).sum())}, x4: {int(((enr > 4) & sup).sum())}; depleted x2: {int(((enr < .5) & sup).sum())}")
+        # per-model enrichment of the fixed top-512 set, with 512 fixed random latents (same support filter) as control
+        rnd = torch.where(sup)[0]
+        rnd = rnd[torch.randperm(len(rnd), generator=torch.Generator().manual_seed(0))[:512]]
+        L.append("  per model, enrichment = mean activation on reflection tokens / on other tokens:")
+        for m, nm in enumerate(MODELS):
+            e = [float((S["refl"][m, s].sum() / nr) / (S["oth"][m, s].sum() / no)) for s in (LS["top"], rnd)]
+            L.append(f"    {nm:8s} top-512 reflection-enriched {e[0]:6.2f}   512 random {e[1]:5.3f}")
+        L.append("  controls, change in summed activation (aggregate over all tokens of the type):")
+        for lab, key, sel in (("512 random, reflection tokens", "refl", rnd), ("all latents, reflection tokens", "refl", slice(None)),
+                              ("top-512, other tokens", "oth", LS["top"])):
+            v = {nm: float(S[key][m, sel].sum()) for m, nm in enumerate(MODELS)}
+            L.append(f"    {lab:31s} rd_mod vs lkd {100 * (v['rd_mod'] / v['lkd'] - 1):+.2f}%   "
+                     f"rd_high vs rd_low {100 * (v['rd_high'] / v['rd_low'] - 1):+.2f}%")
         L.append("  per model, mean activation on reflection tokens of the top-512 reflection-enriched latents, paired over traces:")
         pt = LS["per_trace"].double()                               # [traces, M, 512]
         qd = {}

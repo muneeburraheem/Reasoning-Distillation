@@ -19,6 +19,15 @@
 
 ## Composition: step-type enrichment of pooled-SAE latents (262,208 reflection / 1,269,297 other tokens, all models)
   latents with >= 200 firings on reflection tokens: 19261; of these enriched x2: 3940, x4: 1557; depleted x2: 2212
+  per model, enrichment = mean activation on reflection tokens / on other tokens:
+    lkd      top-512 reflection-enriched  17.52   512 random 0.970
+    rd_low   top-512 reflection-enriched  17.91   512 random 0.969
+    rd_mod   top-512 reflection-enriched  18.23   512 random 0.977
+    rd_high  top-512 reflection-enriched  18.46   512 random 0.994
+  controls, change in summed activation (aggregate over all tokens of the type):
+    512 random, reflection tokens   rd_mod vs lkd -1.50%   rd_high vs rd_low +4.17%
+    all latents, reflection tokens  rd_mod vs lkd +0.85%   rd_high vs rd_low +6.43%
+    top-512, other tokens           rd_mod vs lkd +0.57%   rd_high vs rd_low +6.31%
   per model, mean activation on reflection tokens of the top-512 reflection-enriched latents, paired over traces:
     rd_mod vs lkd: +4.44% [+4.30,+4.58] p=0.0001
     rd_low vs lkd: +1.32% [+1.23,+1.40] p=0.0001

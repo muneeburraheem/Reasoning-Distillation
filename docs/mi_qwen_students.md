@@ -45,7 +45,9 @@ Crosscoder and pooled SAE at `hidden_states[13]`, 32,768 latents, BatchTopK k=64
   Same comparison for random live latents: rd_mod vs lkd -1.5%, rd_high vs rd_low +4.2%; all latents +0.9% / +6.4%;
   the reflection latents on other tokens +0.6% / +6.3%.
 - Enrichment of the reflection latents (reflection / other activation): lkd 17.5, rd_low 17.9, rd_mod 18.2,
-  rd_high 18.5.
+  rd_high 18.5; 512 random latents 0.970, 0.969, 0.977, 0.994.
+- All numbers in this section: `crosscoder/analysis.txt` (`mi_qwen_crosscoder.py analyze`, from
+  `checkpoints/mi_qwen_crosscoder/label_stats.pt` for the reflection latents).
 
 ## Exp 5 - teacher-feature transfer (`mi_qwen_crosscoder.py transfer`)
 291,912 tokens. Best correlation of each of the teacher's 196 RD features with a student latent: lkd 0.591,
